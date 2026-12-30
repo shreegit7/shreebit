@@ -16,7 +16,7 @@ export async function POST(request) {
     }
 
     const client = await clientPromise;
-    const db = client.db("shreebit");
+    const db = client.db();
     const collection = db.collection("urls");
 
     //check if the short URL exists

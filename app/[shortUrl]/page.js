@@ -4,7 +4,7 @@ import mongoclient from "../../lib/mongodb";
 export default async function Page({ params}) {
     const shortUrl = (await params).shortUrl;
     const client = await mongoclient;
-    const db = client.db("shreebit");
+    const db = client.db();
     const collection = db.collection("urls");
 
     const doc = await collection.findOne({ shortenedUrl: shortUrl });
